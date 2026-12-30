@@ -1,7 +1,8 @@
 import * as db from './db.js';
-import { h, btn, iconBtn, field, numField, choice, sheet, toast, n0, n1 } from './ui.js';
+import { h, btn, iconBtn, field, numField, choice, sheet, toast, macroBars, n0, n1 } from './ui.js';
 import { sum, mapN, dayKey, addDays, toDate, streak, num } from './calc.js';
 import { S, T } from './store.js';
+import { seed } from './seeds.js';
 import { render, longDate } from './app.js';
 
 let mode = 'week', anchor = null, picked = null;
@@ -32,10 +33,13 @@ export async function statsView() {
   const hit = base.filter((d) => Math.abs(d.kcal - t.kcal) <= t.kcal * 0.1).length;
   const move = (n) => { anchor = n < 0 ? addDays(from, -1) : addDays(to, 1); picked = null; render(); };
   const title = mode === 'week' ? `${short(from)} bis ${short(to)}` : new Intl.DateTimeFormat('de-AT', { month: 'long', year: 'numeric' }).format(toDate(from));
-  const n = streak(days);
+  const n = streak(days), today = dayKey(), set = new Set(days), wd = new Intl.DateTimeFormat('de-AT', { weekday: 'short' });
+  const lastWeek = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
 
   return [
-    h('div', { cls: 'pagehead' }, h('h1', {}, 'Statistik'), h('span', { cls: 'muted small' }, n === 1 ? '1 Tag in Folge' : `${n} Tage in Folge`)),
+    h('section', { cls: 'band', 'aria-label': 'Serie' }, h('div', { cls: 'pagehead' }, h('h1', {}, 'Statistik')),
+      h('div', { cls: 'streak' }, h('div', {}, h('div', { cls: 'big' }, String(n)), h('div', { cls: 'bigsub' }, n === 1 ? 'Tag in Folge' : 'Tage in Folge')),
+        h('div', { cls: 'week' }, lastWeek.map((d) => h('div', { cls: set.has(d) ? 'on' : '' }, seed(), h('span', {}, wd.format(toDate(d)).replace('.', '')), h('span', { cls: 'sr' }, set.has(d) ? 'eingetragen' : 'nichts eingetragen')))))),
     choice('_Zeitraum', [['week', 'Woche'], ['month', 'Monat']], mode, (v) => { mode = v; picked = null; render(); }, 'seg'),
     h('section', { cls: 'panel', 'aria-label': 'Kalorien' },
       h('div', { cls: 'between', style: { margin: '-8px -8px 0' } }, iconBtn('left', 'Früher', () => move(-1)), h('h2', {}, title),
@@ -43,9 +47,7 @@ export async function statsView() {
       h('div', { cls: 'tiles' }, tile(logged.length ? n0(avg.kcal) : '–', 'kcal im Schnitt'), tile(`${logged.length} / ${list.length}`, 'Tage eingetragen'), tile(String(hit), 'Tage im Ziel (±10 %)')),
       logged.length ? barChart(list, t.kcal) : h('p', { cls: 'empty' }, 'In diesem Zeitraum ist nichts eingetragen.'),
       logged.length > 0 && h('h3', {}, 'Makros im Schnitt'),
-      logged.length > 0 && h('div', { cls: 'macros' }, [['protein', 'Protein'], ['carbs', 'Kohlenhydrate'], ['fat', 'Fett']].map(([k, l]) => h('div', {},
-        h('span', {}, l), h('b', {}, `${n0(avg[k])} / ${n0(t[k])} g`),
-        h('div', { cls: 'track' }, h('i', { style: { width: `${Math.min(100, t[k] ? (avg[k] / t[k]) * 100 : 0)}%`, background: `var(--${k})` } }))))),
+      logged.length > 0 && macroBars(avg, t),
       logged.length > 0 && h('details', {}, h('summary', {}, 'Als Tabelle'), h('table', {},
         h('thead', {}, h('tr', {}, ['Tag', 'kcal', 'Protein', 'Kohlenh.', 'Fett'].map((x) => h('th', { scope: 'col' }, x)))),
         h('tbody', {}, logged.map((d) => h('tr', {}, h('td', {}, short(d.date)), [d.kcal, d.protein, d.carbs, d.fat].map((x) => h('td', {}, n0(x)))))))),

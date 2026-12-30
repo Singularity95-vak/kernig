@@ -1,8 +1,9 @@
 import * as db from './db.js';
-import { h, btn, iconBtn, icon, choice, field, sheet, toast, confirmSheet, notice, n0, n2 } from './ui.js';
+import { h, btn, iconBtn, icon, choice, field, sheet, toast, confirmSheet, notice, macroBars, n0, n2 } from './ui.js';
 import { sum, dayKey, addDays, toDate, streak, num } from './calc.js';
 import { S, T, MEALS, mealName, load, applyTheme, amountText } from './store.js';
 import { addSheet, editEntry } from './food.js';
+import { seedField, seed } from './seeds.js';
 import { statsView } from './stats.js';
 import { libraryView, profileView, onboarding, installHint } from './profile.js';
 
@@ -36,6 +37,7 @@ function dayTitle(key) {
   return new Intl.DateTimeFormat('de-AT', { weekday: 'long' }).format(toDate(key));
 }
 
+let last = {};
 async function diaryView() {
   const [entries, water, days] = await Promise.all([db.entriesBetween(S.date, S.date), db.get('water', S.date), db.entryDays()]);
   const t = T(), eaten = sum(entries.map((e) => e.n)), left = Math.round(t.kcal) - Math.round(eaten.kcal);
@@ -45,38 +47,34 @@ async function diaryView() {
 
   const per = MEALS.map(([k, label]) => ({ k, label, list: entries.filter((e) => e.meal === k).sort((a, b) => a.ts - b.ts) }))
     .map((m) => ({ ...m, kcal: sum(m.list.map((e) => e.n)).kcal }));
-  // Über dem Ziel wird der Balken auf die gegessene Menge gestreckt, der Überschuss steht rechts in eigener Farbe
-  const full = Math.max(eaten.kcal, t.kcal);
-  let room = t.kcal;
-  const bars = per.filter((m) => m.kcal > 0).map((m) => { const w = Math.min(m.kcal, room); room -= w; return w > 0 && h('i', { style: { width: `${(w / full) * 100}%` } }); });
-  if (left < 0) bars.push(h('i', { cls: 'over', style: { width: `${((eaten.kcal - t.kcal) / full) * 100}%` } }));
+  const label = `${n0(eaten.kcal)} von ${n0(t.kcal)} Kilokalorien`;
+  const field = seedField(per.map((m) => ({ color: `var(--${m.k})`, kcal: m.kcal })), t.kcal, label, last.date === S.date ? last.filled : Infinity);
+  last = { date: S.date, filled: field.filled };
 
   return [
-    h('div', { cls: 'daynav' }, iconBtn('left', 'Vorheriger Tag', () => move(-1)),
-      h('div', { cls: 'day' }, h('h1', {}, dayTitle(S.date)), h('small', {}, longDate(S.date)), dateInput),
-      iconBtn('right', 'Nächster Tag', () => move(1))),
+    h('section', { cls: 'band', 'aria-label': 'Tagesübersicht' },
+      h('div', { cls: 'daynav' }, iconBtn('left', 'Vorheriger Tag', () => move(-1)),
+        h('div', { cls: 'day' }, h('h1', {}, dayTitle(S.date)), h('small', {}, longDate(S.date)), dateInput),
+        iconBtn('right', 'Nächster Tag', () => move(1))),
+      h('div', { cls: 'between total' },
+        h('div', {}, h('div', { cls: 'big', id: 'left' }, n0(Math.abs(left))), h('div', { cls: 'bigsub' }, left < 0 ? 'kcal über dem Ziel' : 'kcal übrig')),
+        h('dl', {}, h('dt', {}, 'Gegessen'), h('dd', {}, n0(eaten.kcal)), h('dt', {}, 'Ziel'), h('dd', {}, n0(t.kcal)))),
+      field.el,
+      h('div', { cls: 'between small dim' }, h('span', {}, `1 Kern steht für rund ${field.about} kcal`), n > 0 && h('span', { cls: 'nowrap' }, n === 1 ? '1 Tag in Folge' : `${n} Tage in Folge`)),
+      macroBars(eaten, t)),
     installHint(),
-    h('section', { cls: 'hero', 'aria-label': 'Tagesübersicht' },
-      h('div', { cls: 'between' },
-        h('div', {}, h('div', { cls: 'big', id: 'left' }, n0(Math.abs(left))), h('div', {}, left < 0 ? 'kcal über dem Ziel' : 'kcal übrig')),
-        h('div', { cls: 'side' }, h('div', {}, `${n0(eaten.kcal)} gegessen`), h('div', {}, `${n0(t.kcal)} Ziel`), n > 0 && h('div', {}, n === 1 ? '1 Tag in Folge' : `${n} Tage in Folge`))),
-      h('div', { cls: 'daybar', role: 'img', 'aria-label': `${n0(eaten.kcal)} von ${n0(t.kcal)} Kilokalorien` }, bars),
-      eaten.kcal > 0 && h('div', { cls: 'barkey' }, per.filter((m) => m.kcal > 0).map((m) => h('span', {}, `${m.label} ${Math.round((m.kcal / t.kcal) * 100)} %`))),
-      h('div', { cls: 'macros' }, [['protein', 'Protein'], ['carbs', 'Kohlenhydrate'], ['fat', 'Fett']].map(([k, l]) => h('div', {},
-        h('span', {}, l), h('b', {}, `${n0(eaten[k])} / ${n0(t[k])} g`),
-        h('div', { cls: 'track' }, h('i', { style: { width: `${Math.min(100, t[k] ? (eaten[k] / t[k]) * 100 : 0)}%`, background: `var(--${k})` } })))))),
-    per.map((m) => h('section', { cls: 'meal', 'aria-label': m.label },
-      h('header', {}, h('h2', {}, m.label), m.kcal > 0 && h('span', { cls: 'kcal' }, `${n0(m.kcal)} kcal`),
+    h('div', { cls: 'panel meals' }, per.map((m) => h('section', { cls: 'meal', 'aria-label': m.label },
+      h('header', {}, seed(`var(--${m.k})`), h('h2', {}, m.label), m.kcal > 0 && h('span', { cls: 'kcal' }, `${n0(m.kcal)} kcal`),
         m.list.length > 0 && iconBtn('more', `${m.label}: weitere Aktionen`, () => mealMenu(m)),
         iconBtn('plus', `${m.label} hinzufügen`, () => addSheet({ meal: m.k, date: S.date }), 'go')),
       m.list.length > 0 && h('ul', { cls: 'list' }, m.list.map((e) => h('li', {}, h('button', { type: 'button', cls: 'item', onclick: () => editEntry(e, render) },
-        h('span', {}, e.name, h('small', {}, e.per100 ? amountText(e, { unit: e.unitBase }) : 'Nur Nährwerte')), h('span', { cls: 'val' }, n0(e.n.kcal)))))))),
+        h('span', {}, e.name, h('small', {}, e.per100 ? amountText(e, { unit: e.unitBase }) : 'Nur Nährwerte')), h('span', { cls: 'val' }, n0(e.n.kcal))))))))),
     waterPanel(water?.ml || 0),
   ];
 }
 
 function waterPanel(ml) {
-  const date = S.date, goal = S.settings.waterGoal;
+  const date = S.date, goal = S.settings.waterGoal, glass = goal > 4000 ? 500 : 250;
   const add = async (d) => { await db.put('water', { date, ml: Math.max(0, Math.min(20000, ml + d)) }); await render(); };
   const own = () => {
     const s = sheet('Wasser eintragen'), f = field('Menge', { inputmode: 'numeric' }, 'ml');
@@ -89,7 +87,8 @@ function waterPanel(ml) {
   };
   return h('section', { cls: 'panel', 'aria-label': 'Wasser' },
     h('div', { cls: 'between' }, h('h2', {}, 'Wasser'), h('span', { cls: 'nowrap', id: 'water' }, `${n2(ml / 1000)} von ${n2(goal / 1000)} l`)),
-    h('div', { cls: 'track' }, h('i', { style: { width: `${Math.min(100, (ml / goal) * 100)}%`, background: 'var(--accent)' } })),
+    h('div', { cls: 'glasses', 'aria-hidden': 'true' }, Array.from({ length: Math.min(16, Math.ceil(goal / glass)) }, (_, i) =>
+      h('i', { style: { '--full': `${Math.max(0, Math.min(1, ml / glass - i)) * 100}%` } }))),
     h('div', { cls: 'row' }, btn('+ 250 ml', () => add(250), 'btn soft small'), btn('+ 500 ml', () => add(500), 'btn soft small'), btn('Andere', own, 'btn soft small'),
       ml > 0 && iconBtn('minus', '250 ml abziehen', () => add(-250))));
 }

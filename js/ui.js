@@ -50,6 +50,10 @@ export const btn = (label, onclick, cls = 'btn', ic) => h('button', { type: 'but
 export const iconBtn = (ic, label, onclick, cls = '') =>
   h('button', { type: 'button', cls: `iconbtn ${cls}`, 'aria-label': label, onclick }, icon(ic));
 
+export const macroBars = (have, goal) => h('div', { cls: 'macros' }, [['protein', 'Protein'], ['carbs', 'Kohlenhydrate'], ['fat', 'Fett']].map(([k, l]) => h('div', {},
+  h('span', {}, l), h('b', {}, `${n0(have[k])} / ${n0(goal[k])} g`),
+  h('div', { cls: 'track' }, h('i', { style: { width: `${Math.min(100, goal[k] ? (have[k] / goal[k]) * 100 : 0)}%` } })))));
+
 let uid = 0;
 export function field(label, props = {}, unit) {
   const id = `f${++uid}`;

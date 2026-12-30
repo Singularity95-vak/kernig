@@ -365,7 +365,7 @@ await test('Statistik: Woche, Monat, Balken, Tabelle, Gewicht', async () => {
     }
     await db.putAll('entries', e); await db.putAll('weights', w);
   });
-  await nav(page, 'Statistik'); await page.getByText('9 Tage in Folge').waitFor();
+  await nav(page, 'Statistik'); assert.match(await page.locator('.streak').innerText(), /^9\s+Tage in Folge/); assert.equal(await page.locator('.week .on').count(), 7);
   await noOverflow(page, 'Woche'); await shot(page, 'woche');
   await page.locator('.cols button').first().click(); assert.match(await page.locator('.readout').first().textContent(), /Montag/);
   await page.getByRole('button', { name: 'Früher' }).click(); await page.getByText('7 / 7').or(page.getByText('6 / 7')).waitFor();
@@ -381,8 +381,8 @@ await test('Eigene Ziele, Warnung unter Grundumsatz, zurück auf automatisch', a
   await noOverflow(page, 'Profil'); await shot(page, 'profil');
   await page.getByText('Ziele selbst festlegen').click();
   await top(page).getByLabel('Kalorien').fill('1500'); await top(page).getByText('unter dem Grundumsatz', { exact: false }).waitFor(); await noOverflow(page, 'Eigene Ziele');
-  await tap(page, 'Speichern'); await page.getByText('Ziel, von dir gesetzt').waitFor();
-  await page.getByText('Ziele selbst festlegen').click(); await tap(page, 'Automatisch berechnen', false); await page.getByText('Tagesziel').waitFor();
+  await tap(page, 'Speichern'); await page.getByText('kcal am Tag, von dir gesetzt').waitFor();
+  await page.getByText('Ziele selbst festlegen').click(); await tap(page, 'Automatisch berechnen', false); await page.getByText('kcal am Tag, Ziel:', { exact: false }).waitFor();
 });
 await test('Profil ändern: Abnehmen, kaum aktiv wird auf Grundumsatz angehoben', async () => {
   await page.getByRole('button', { name: 'Bearbeiten' }).click(); await top(page).getByText('Kaum aktiv').click(); await top(page).getByText('Abnehmen', { exact: true }).click();

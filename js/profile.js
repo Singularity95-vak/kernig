@@ -1,9 +1,10 @@
 import * as db from './db.js';
-import { h, btn, field, numField, choice, sheet, toast, confirmSheet, notice, busy, pickFile, n0, n1 } from './ui.js';
+import { h, btn, icon, field, numField, choice, sheet, toast, confirmSheet, notice, busy, pickFile, n0, n1 } from './ui.js';
 import { ACTIVITY, GOALS, bmr, tdee, autoTargets, num, dayKey } from './calc.js';
 import { S, T, load, applyTheme, saveSettings, byUse } from './store.js';
 import { foodRow, foodSheet, ownFoods, editFood, customSheet, recipeSheet } from './food.js';
 import { listModels, DEFAULT_MODEL } from './gemini.js';
+import { seed } from './seeds.js';
 import { render, go } from './app.js';
 
 const val = (f) => f.el.querySelector('input').value;
@@ -54,8 +55,8 @@ async function saveProfile(p, first) {
 export function onboarding() {
   const f = profileForm();
   return [
-    h('div', { cls: 'pagehead' }, h('h1', {}, 'Kernig einrichten')), installHint(),
-    h('p', {}, 'Mit diesen Angaben berechnet Kernig dein Tagesziel. Alles bleibt auf diesem Gerät und lässt sich später ändern.'),
+    h('section', { cls: 'band' }, h('div', { cls: 'pagehead' }, h('h1', {}, 'Kernig einrichten')),
+      h('p', {}, 'Mit diesen Angaben berechnet Kernig dein Tagesziel. Alles bleibt auf diesem Gerät und lässt sich später ändern.')), installHint(),
     h('section', { cls: 'panel' }, f.el),
     btn('Starten', async () => { const p = f.read(); if (!p) return; await saveProfile(p, true); go('diary'); }, 'btn wide'),
     btn('Sicherung wiederherstellen', restore, 'textbtn'),
@@ -65,7 +66,7 @@ export function onboarding() {
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 export function installHint() {
   if (!isIOS || navigator.standalone || matchMedia('(display-mode: standalone)').matches || sessionStorage.hint) return null;
-  const el = notice('Du bist noch in Safari. Installiere Kernig zuerst: Auf Teilen tippen (neuere iOS-Versionen: zuerst auf „…“), „Zum Home-Bildschirm“ wählen und Kernig von dort öffnen. Die installierte App hat einen eigenen Speicher, was du hier einträgst, ist dort nicht zu sehen.',
+  const el = notice('Installiere Kernig zuerst: „Teilen“ antippen (bei neuerem iOS vorher „…“), dann „Zum Home-Bildschirm“. Was du hier in Safari einträgst, fehlt in der installierten App.',
     btn('Verstanden', () => { sessionStorage.hint = '1'; el.remove(); }, 'btn soft small'));
   return el;
 }
@@ -77,26 +78,28 @@ export async function libraryView() {
   const empty = { recipes: 'Fasse Zutaten zu einem Gericht zusammen und trage es künftig mit zwei Tipps ein.', own: 'Hier stehen selbst angelegte und gescannte Lebensmittel.', fav: 'Tippe bei einem Lebensmittel auf den Stern, dann steht es hier.' };
   const open = (f) => (f.kind === 'base' ? foodSheet(f, { meal: 'snack', date: dayKey(), onSaved: render }) : editFood(f, render));
   return [
-    h('div', { cls: 'pagehead' }, h('h1', {}, 'Vorrat')),
+    h('section', { cls: 'band' }, h('div', { cls: 'pagehead' }, h('h1', {}, 'Vorrat'))),
     choice('_Liste', [['recipes', 'Gerichte'], ['own', 'Eigene'], ['fav', 'Favoriten']], libTab, (v) => { libTab = v; render(); }, 'seg'),
-    list.length ? h('section', { cls: 'panel', style: { padding: '4px 4px 4px 16px' } }, h('ul', { cls: 'list' }, list.map((f) => foodRow(f, open)))) : h('p', { cls: 'empty' }, empty[libTab]),
+    list.length ? h('section', { cls: 'panel', style: { padding: '4px 4px 4px 16px' } }, h('ul', { cls: 'list' }, list.map((f) => foodRow(f, open)))) : h('div', { cls: 'empty big-empty' }, seed(), h('p', {}, empty[libTab])),
     libTab === 'recipes' && btn('Neues Gericht', () => recipeSheet(null, render), 'btn wide', 'plus'),
     libTab === 'own' && btn('Neues Lebensmittel', () => customSheet({}, render), 'btn wide', 'plus'),
   ];
 }
 
-const row = (title, sub, onclick) => h('li', {}, h('button', { type: 'button', cls: 'item', onclick }, h('span', {}, title, sub && h('small', {}, sub))));
+const row = (title, sub, onclick) => h('li', {}, h('button', { type: 'button', cls: 'item', onclick }, h('span', {}, title, sub && h('small', {}, sub)), icon('right')));
 
 export async function profileView() {
   const p = S.profile, t = T();
   const backup = S.settings.lastBackup;
   const goal = GOALS.find(([k]) => k === p.goal)[1];
   return [
-    h('div', { cls: 'pagehead' }, h('h1', {}, 'Profil'), btn('Bearbeiten', editProfile, 'textbtn')),
-    h('section', { cls: 'panel', 'aria-label': 'Ziele' },
-      h('p', { cls: 'muted small' }, `${n0(p.age)} Jahre, ${n1(p.height)} cm, ${n1(p.weight)} kg. Ziel: ${goal}`),
-      h('div', { cls: 'tiles' }, [[bmr(p), 'Grundumsatz'], [tdee(p), 'Gesamtumsatz'], [t.kcal, t.isManual ? 'Ziel, von dir gesetzt' : 'Tagesziel']].map(([v, l]) => h('div', {}, h('b', {}, n0(v)), h('span', {}, l)))),
-      h('div', { cls: 'macros' }, [['protein', 'Protein'], ['carbs', 'Kohlenhydrate'], ['fat', 'Fett']].map(([k, l]) => h('div', {}, h('span', {}, l), h('b', {}, `${n0(t[k])} g`)))),
+    h('section', { cls: 'band', 'aria-label': 'Ziele' },
+      h('div', { cls: 'pagehead' }, h('h1', {}, 'Profil'), btn('Bearbeiten', editProfile, 'textbtn')),
+      h('div', {}, h('div', { cls: 'big' }, n0(t.kcal)), h('div', { cls: 'bigsub' }, t.isManual ? 'kcal am Tag, von dir gesetzt' : `kcal am Tag, Ziel: ${goal}`)),
+      h('div', { cls: 'tiles' }, [['protein', 'Protein'], ['carbs', 'Kohlenhydrate'], ['fat', 'Fett']].map(([k, l]) => h('div', {}, h('b', {}, `${n0(t[k])} g`), h('span', {}, l))))),
+    h('section', { cls: 'panel', 'aria-label': 'Körper' },
+      h('div', { cls: 'tiles' }, [[bmr(p), 'Grundumsatz'], [tdee(p), 'Gesamtumsatz']].map(([v, l]) => h('div', {}, h('b', {}, n0(v)), h('span', {}, l))),
+        h('div', {}, h('b', {}, `${n1(p.weight)} kg`), h('span', {}, `${n0(p.age)} Jahre, ${n1(p.height)}\u00a0cm`))),
       t.raised && h('p', { cls: 'small' }, 'Das Ziel wurde auf deinen Grundumsatz angehoben.'),
       t.underweight && h('p', { cls: 'small' }, 'Untergewicht: Kernig rechnet ohne Defizit.')),
     h('section', { cls: 'panel', style: { padding: '4px 4px 4px 16px' } }, h('ul', { cls: 'list' },
@@ -234,5 +237,5 @@ function sources() {
     h('h3', {}, 'Berechnung'),
     h('p', {}, 'Grundumsatz nach Mifflin-St Jeor, mal Aktivitätsfaktor 1,2 bis 1,9. Abnehmen: minus 500 kcal, Muskelaufbau: plus 300 kcal, nie automatisch unter dem Grundumsatz. Protein 1,4 g pro kg beim Halten, sonst 1,8 g. Fett 30 % der Kalorien, der Rest sind Kohlenhydrate.'),
     h('p', {}, 'Die Formel ist eine Schätzung und ersetzt keine medizinische Beratung.'),
-    h('h3', {}, 'Barcode und Schrift'), h('p', {}, 'zxing-wasm (MIT), Instrument Sans (SIL Open Font License).'));
+    h('h3', {}, 'Barcode und Schrift'), h('p', {}, 'zxing-wasm (MIT), Instrument Sans und Gabarito (SIL Open Font License).'));
 }

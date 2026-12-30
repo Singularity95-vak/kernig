@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bmr, tdee, autoTargets, targets, streak, num, search, addDays, recipeFood, scale } from '../js/calc.js';
 import { isBarcode, normalize, fromProduct } from '../js/off.js';
+import { fillSeeds } from '../js/seeds.js';
 import { explain, readAnswer, cleanMeal, cleanLabel, claudeTask, readPasted } from '../js/gemini.js';
 import { RAW } from '../js/foods.js';
 
@@ -119,4 +120,15 @@ test('Antwort aus der Claude-App prüfen', () => {
   for (const bad of ['Das sieht lecker aus', JSON.stringify(m).slice(0, 60), JSON.stringify({ ...m, zutaten: [{ ...z, kcal: undefined }] }), JSON.stringify({ ...m, zutaten: [{ ...z, kcal: '260 kcal' }] })]) assert.throws(() => readPasted('meal', bad), { code: 'answer' });
   assert.throws(() => readPasted('label', JSON.stringify(m)), { code: 'answer' });
   for (const k of ['kcal', 'kohlenhydrate', 'sicherheit']) assert.match(claudeTask('meal'), new RegExp(`"${k}"`));
+});
+test('Kerne: Füllung entspricht den Kalorien', () => {
+  const sumOf = (r, goal) => r.seeds.reduce((a, s) => a + s.fill.reduce((x, f) => x + f.b - f.a, 0), 0) * goal / r.seeds.filter((s) => !s.over).length;
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 0.01, `${a} statt ${b}`);
+  for (const goal of [1200, 1805, 2798, 4200, 6000]) for (const kcal of [[0, 0], [1, 0], [350, 420], [goal, 0], [goal, 333]]) near(sumOf(fillSeeds(kcal.map((k) => ({ kcal: k })), goal), goal), kcal[0] + kcal[1]);
+  const r = fillSeeds([{ kcal: 250, color: 'a' }, { kcal: 100, color: 'b' }], 2000);
+  assert.equal(r.seeds.length, 20); assert.deepEqual(r.seeds[2].fill.map((f) => [f.color, f.a, f.b]), [['a', 0, 0.5], ['b', 0.5, 1]]);
+  assert.equal(fillSeeds([{ kcal: 2000 }], 2000).seeds.filter((s) => s.over).length, 0);
+  assert.equal(fillSeeds([{ kcal: 2050 }], 2000).seeds.filter((s) => s.over).length, 1);
+  assert.equal(fillSeeds([{ kcal: 90000 }], 2000).seeds.length, 48);
+  assert.equal(fillSeeds([], 6000).about, 200);
 });
