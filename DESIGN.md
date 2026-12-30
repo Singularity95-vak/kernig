@@ -41,6 +41,7 @@ Die drei Makrofarben sind mit dem Paletten-Validator geprüft (Farbsehschwäche,
 | Listenzeile | Fläche, Trennlinie | `--sunken` | `--sunken` | Ring innen | – |
 | Rundtaste „+“ | 44 × 44, Akzentsymbol | `--accent-soft` | verkleinert | Ring | – |
 | Feld | `--sunken`, Radius 12, 48 px | – | – | Ring | 45 % |
+| Textfeld | wie Feld, mehrzeilig, senkrecht vergrößerbar | – | – | Ring | – |
 | Auswahlchip | Rand, 44 px | `--sunken` | – | Ring | gewählt: Akzentfläche |
 | Navigation | 4 Ziele und mittiges Plus | – | – | Ring | aktuell: Akzentfarbe |
 | Blatt | natives `<dialog>`, Titel, Schließen-Taste | | | Fokus bleibt im Blatt | |
@@ -78,3 +79,8 @@ Flächen trennen sich durch Farbe, nicht durch Schatten. Ein einziger Schatten: 
 - Touch-Ziele mindestens 44 × 44 px.
 - Lange Namen brechen um, Zahlen nie.
 - Bei offener Tastatur richtet sich das Blatt nach `visualViewport`.
+
+## Audit (30.12.2026)
+- Farben nur über Variablen. Einzige Ausnahme: Kamerabild (schwarzer Grund, weißer Rahmen), weil es in beiden Darstellungen gleich bleiben muss.
+- Textkontrast in hell und dunkel nachgerechnet, alle Paare mindestens 4,5 zu 1.
+- Touch-Ziele ab 44 px und kein Überlauf bei 320 und 390 px: automatisch geprüft.

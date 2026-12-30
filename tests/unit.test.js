@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bmr, tdee, autoTargets, targets, streak, num, search, addDays, recipeFood, scale } from '../js/calc.js';
 import { isBarcode, normalize, fromProduct } from '../js/off.js';
-import { explain, readAnswer, cleanMeal, cleanLabel } from '../js/gemini.js';
+import { explain, readAnswer, cleanMeal, cleanLabel, claudeTask, readPasted } from '../js/gemini.js';
 import { RAW } from '../js/foods.js';
 
 const man = { sex: 'm', weight: 80, height: 180, age: 25, activity: '1.55', goal: 'keep' };
@@ -108,4 +108,15 @@ test('Gemini-Antworten prüfen', () => {
   assert.deepEqual([m.items[0].min, m.items[0].max, m.items[0].n.kcal, m.items[0].n.protein, m.items[0].sure], [180, 180, 0, 0, 'niedrig']);
   assert.throws(() => cleanMeal({ erkannt: false, zutaten: [] }), { code: 'nofood' });
   assert.throws(() => cleanLabel({ erkannt: false, hinweis: 'Unscharf.' }), /Unscharf/);
+});
+test('Antwort aus der Claude-App prüfen', () => {
+  const z = { name: 'Reis', gramm: 200, gramm_min: 150, gramm_max: 250, kcal: 260, protein: 5, fett: 1, kohlenhydrate: 57, sicherheit: 'hoch' };
+  const m = { erkannt: true, gericht: 'Reis', zutaten: [z], hinweis: '' };
+  assert.equal(readPasted('meal', `Gerne:\n\`\`\`json\n${JSON.stringify(m)}\n\`\`\`\nMahlzeit!`).items[0].n.kcal, 260);
+  assert.throws(() => readPasted('meal', claudeTask('meal')), { code: 'task' });
+  assert.throws(() => readPasted('meal', ' '), { code: 'empty' });
+  assert.throws(() => readPasted('meal', '{"erkannt":false}'), { code: 'nofood' });
+  for (const bad of ['Das sieht lecker aus', JSON.stringify(m).slice(0, 60), JSON.stringify({ ...m, zutaten: [{ ...z, kcal: undefined }] }), JSON.stringify({ ...m, zutaten: [{ ...z, kcal: '260 kcal' }] })]) assert.throws(() => readPasted('meal', bad), { code: 'answer' });
+  assert.throws(() => readPasted('label', JSON.stringify(m)), { code: 'answer' });
+  for (const k of ['kcal', 'kohlenhydrate', 'sicherheit']) assert.match(claudeTask('meal'), new RegExp(`"${k}"`));
 });

@@ -102,7 +102,7 @@ export async function profileView() {
     h('section', { cls: 'panel', style: { padding: '4px 4px 4px 16px' } }, h('ul', { cls: 'list' },
       row('Ziele selbst festlegen', t.isManual ? 'Eigene Werte aktiv' : 'Automatisch berechnet', manualSheet),
       row('Wasserziel', `${n0(S.settings.waterGoal)} ml pro Tag`, waterGoalSheet),
-      row('Foto-KI', S.geminiKey ? `Schlüssel gespeichert, Modell ${S.settings.model || DEFAULT_MODEL}` : 'Noch kein Schlüssel', aiSettings),
+      row('Foto-KI', S.geminiKey ? `Schlüssel gespeichert, Modell ${S.settings.model || DEFAULT_MODEL}` : 'Über die Claude-App, ohne Schlüssel', aiSettings),
       row('Daten sichern', backup ? `Zuletzt am ${new Date(backup).toLocaleDateString('de-AT')}` : 'Noch nie gesichert', exportBackup),
       row('Sicherung wiederherstellen', 'Ersetzt alle Daten in der App', restore),
       row('Quellen und Hinweise', 'Woher die Nährwerte kommen', sources))),
@@ -163,6 +163,7 @@ export function aiSettings() {
   };
   drawModels([]);
   s.body.append(
+    h('p', {}, 'Freiwillig: Ohne Schlüssel nutzt Kernig deine Claude-App. Mit einem kostenlosen Gemini-Schlüssel entfällt das Kopieren.'),
     h('p', {}, 'So bekommst du einen Schlüssel:'),
     h('ol', { cls: 'steps' }, h('li', {}, h('a', { href: 'https://aistudio.google.com/apikey', target: '_blank', rel: 'noopener noreferrer' }, 'Google AI Studio öffnen'), ' und anmelden.'),
       h('li', {}, 'Auf „API-Schlüssel erstellen“ tippen und kopieren. Keine Zahlungsdaten hinterlegen, dann bleibt es kostenlos.'), h('li', {}, 'Unten einfügen und prüfen.')),

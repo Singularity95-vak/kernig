@@ -6,7 +6,7 @@ import { S, MEALS, mealName, CATEGORIES, saveFood, saveRecipe, removeFood, toggl
 import { lookup, isBarcode, normalize } from './off.js';
 import * as scanner from './scanner.js';
 import { analyzeLabel, toJpeg } from './gemini.js';
-import { photoSheet, keyHelp } from './photo.js';
+import { photoSheet, claudeSheet } from './photo.js';
 import { render } from './app.js';
 
 const NAMES = { kcal: 'kcal', protein: 'Protein', fat: 'Fett', carbs: 'Kohlenh.' };
@@ -221,21 +221,23 @@ export function customSheet(food = {}, onSaved, hint) {
   };
   (food.portions || []).forEach(([l, g]) => addPortion(l, g));
 
+  const fill = (r) => {
+    const nameInput = name.el.querySelector('input'), brandInput = brand.el.querySelector('input');
+    nameInput.value ||= r.name; brandInput.value ||= r.brand;
+    nf.set(r.per100);
+    if (r.unit !== unit) unitBox.querySelector(`input[value="${r.unit}"]`).click();
+    if (!portions.children.length) r.portions.forEach(([l, g]) => addPortion(l, g));
+    msg.hidden = false; msg.replaceChildren(notice('Von der KI ausgelesen. Vergleiche die Werte kurz mit der Packung.'));
+    s.body.scrollTop = 0;
+  };
   const labelBtn = btn('Nährwerttabelle fotografieren', async () => {
-    if (!S.geminiKey) { keyHelp(); return; }
+    if (!S.geminiKey) { claudeSheet('label', fill); return; }
     const file = await pickFile('image/*', 'environment');
     if (!file) return;
     await busy(labelBtn, 'KI liest die Tabelle …', async () => {
       try {
-        const r = await analyzeLabel({ key: S.geminiKey, model: S.settings.model }, (await toJpeg(file, 1600)).split(',')[1]);
-        const nameInput = name.el.querySelector('input'), brandInput = brand.el.querySelector('input');
-        nameInput.value ||= r.name; brandInput.value ||= r.brand;
-        nf.set(r.per100);
-        if (r.unit !== unit) unitBox.querySelector(`input[value="${r.unit}"]`).click();
-        if (!portions.children.length) r.portions.forEach(([l, g]) => addPortion(l, g));
-        msg.hidden = false; msg.replaceChildren(notice('Von der KI ausgelesen. Vergleiche die Werte kurz mit der Packung.'));
-      } catch (e) { msg.hidden = false; msg.replaceChildren(notice(e.message)); }
-      s.body.scrollTop = 0;
+        fill(await analyzeLabel({ key: S.geminiKey, model: S.settings.model }, (await toJpeg(file, 1600)).split(',')[1]));
+      } catch (e) { msg.hidden = false; msg.replaceChildren(notice(e.message)); s.body.scrollTop = 0; }
     });
   }, 'btn soft wide', 'camera');
   const unitBox = choice('Werte gelten pro', [['g', '100 g'], ['ml', '100 ml']], unit, (v) => {

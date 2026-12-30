@@ -1,18 +1,46 @@
 import { h, btn, iconBtn, field, numField, choice, sheet, toast, notice, pickFile, n0, plain } from './ui.js';
 import { num, sum, mapN, scale } from './calc.js';
 import { S, MEALS, mealName, addPlainEntry } from './store.js';
-import { analyzeMeal, toJpeg } from './gemini.js';
+import { analyzeMeal, claudeTask, readPasted, toJpeg } from './gemini.js';
 import { addSheet, liveBox } from './food.js';
 import { aiSettings } from './profile.js';
 
-export function keyHelp() {
-  const s = sheet('Foto-KI einrichten');
-  s.body.append(h('p', {}, 'Die Foto-KI läuft über Google Gemini. Dafür brauchst du einmalig einen kostenlosen Schlüssel. Er bleibt auf diesem Gerät.'));
-  s.foot.append(btn('Zu den Einstellungen', () => { s.close(); aiSettings(); }));
+// Ohne Schlüssel: Das Foto macht man in der Claude-App, Kernig übernimmt die kopierte Antwort.
+export function claudeSheet(kind, onResult) {
+  const s = sheet('Foto mit Claude', { full: true });
+  const status = h('div', { role: 'status' });
+  const answer = h('textarea', { id: 'answer', rows: 4, autocapitalize: 'off', spellcheck: 'false', oninput: () => status.replaceChildren() });
+  const task = h('textarea', { id: 'task', rows: 5, readonly: true, value: claudeTask(kind) });
+  const manual = h('div', { cls: 'field', hidden: true }, h('label', { for: 'task' }, 'Auftrag zum Kopieren'), task);
+  const copy = btn('Auftrag kopieren', async () => {
+    try { await navigator.clipboard.writeText(claudeTask(kind)); toast('Auftrag kopiert'); } catch {
+      manual.hidden = false; task.select();
+      status.replaceChildren(notice('Automatisches Kopieren ging nicht. Markiere den Auftrag unten und kopiere ihn selbst.'));
+    }
+  }, 'btn soft wide');
+  s.body.append(
+    h('ol', { cls: 'steps' }, h('li', {}, 'Auftrag kopieren.'),
+      h('li', {}, `Claude öffnen, Auftrag einfügen, ${kind === 'meal' ? 'Essen' : 'Nährwerttabelle'} fotografieren und abschicken.`),
+      h('li', {}, 'Antwort von Claude kopieren, hierher zurückkommen und einfügen.')),
+    copy, h('a', { cls: 'btn soft wide', href: 'https://claude.ai/new', target: '_blank', rel: 'noopener noreferrer' }, 'Claude öffnen'), status, manual,
+    h('div', { cls: 'field' }, h('label', { for: 'answer' }, 'Antwort von Claude'), answer),
+    h('p', { cls: 'small muted' }, 'Tipp: Bleib in Claude im selben Chat. Dann reicht beim nächsten Mal nur das Foto. Es gelten die Limits deines Claude-Kontos.'),
+    btn('Lieber automatisch mit Google Gemini', () => { s.close(); aiSettings(); }, 'textbtn'));
+  s.foot.append(btn('Antwort einfügen', async () => {
+    if (!answer.value.trim()) {
+      try { answer.value = await navigator.clipboard.readText(); } catch {
+        status.replaceChildren(notice('Kernig darf die Zwischenablage nicht lesen. Tippe lange in das Feld und wähle „Einsetzen“.')); answer.focus(); return;
+      }
+    }
+    let r;
+    try { r = readPasted(kind, answer.value); } catch (e) { answer.value = ''; status.replaceChildren(notice(e.message)); return; }
+    s.close(); onResult(r);
+  }));
 }
 
 export function photoSheet({ meal, date, onSaved }) {
-  if (!S.geminiKey) { keyHelp(); return; }
+  const viaClaude = () => claudeSheet('meal', (r) => reviewSheet(r, null, { meal, date, onSaved }));
+  if (!S.geminiKey) { viaClaude(); return; }
   let closed = false, jpeg = null;
   const s = sheet('Foto-KI', { full: true, onclose: () => { closed = true; } });
   const preview = h('div'), status = h('div', { role: 'status' });
@@ -43,7 +71,8 @@ export function photoSheet({ meal, date, onSaved }) {
   go.hidden = true;
   s.body.append(preview, status,
     h('div', { cls: 'grid2' }, btn('Kamera', () => take('environment'), 'btn soft', 'camera'), btn('Mediathek', () => take(), 'btn soft')),
-    hint.el, h('p', { cls: 'small muted' }, 'Das Foto geht zur Auswertung an Google. Fotografiere nur das Essen, keine Personen oder Dokumente.'));
+    hint.el, h('p', { cls: 'small muted' }, 'Das Foto geht zur Auswertung an Google. Fotografiere nur das Essen, keine Personen oder Dokumente.'),
+    btn('Stattdessen mit Claude', () => { s.close(); viaClaude(); }, 'textbtn'));
   s.foot.append(go);
 }
 
@@ -91,7 +120,7 @@ export function reviewSheet(result, jpeg, { meal, date, onSaved }) {
   };
   const draw = () => { list.replaceChildren(...items.map(card)); total(); };
 
-  s.body.append(h('img', { cls: 'photo', src: jpeg, alt: 'Dein Foto', style: { 'max-height': '140px' } }), live.el, range,
+  s.body.append(jpeg && h('img', { cls: 'photo', src: jpeg, alt: 'Dein Foto', style: { 'max-height': '140px' } }), live.el, range,
     result.note && h('p', { cls: 'small' }, result.note), name.el, list, err,
     btn('Zutat ergänzen', () => addSheet({ onPick: (f, a) => { items.push({ name: f.name, g: a.g, min: a.g, max: a.g, n: scale(f.per100, a.g), sure: null }); draw(); } }), 'btn soft wide', 'plus'),
     choice('Eintragen als', [['one', 'Ein Gericht'], ['many', 'Einzelne Zutaten']], mode, (v) => { mode = v; }, 'seg'),

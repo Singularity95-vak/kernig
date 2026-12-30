@@ -247,9 +247,38 @@ await test('Barcode: ungültig, unbekannt, unvollständig, 429, 500, kein Intern
   assert.ok(denied.net.offCalls - before < 12, 'eigene Bremse greift vor dem Limit');
   await tap(p, 'Schließen'); await tap(p, 'Fertig');
 }, 'scan');
-await test('Foto-KI ohne Schlüssel führt zu den Einstellungen; falscher Schlüssel', async () => {
+const meal = { erkannt: true, gericht: 'Schnitzel mit Reis', hinweis: 'Fettgehalt der Panier ist unsicher.', zutaten: [
+  { name: 'Schnitzel', gramm: 180, gramm_min: 150, gramm_max: 220, kcal: 400, protein: 40, fett: 19, kohlenhydrate: 14, sicherheit: 'mittel' },
+  { name: 'Reis', gramm: 200, gramm_min: 160, gramm_max: 240, kcal: 240, protein: 6, fett: 1, kohlenhydrate: 50, sicherheit: 'hoch' }] };
+await test('Foto über die Claude-App: kopieren, einfügen, Fehler, speichern, Nährwerttabelle', async () => {
+  const c = await open({ permissions: ['camera', 'clipboard-read', 'clipboard-write'] }); const p = c.page; await setup(p);
+  const clip = (t) => p.evaluate((x) => navigator.clipboard.writeText(x), t);
+  await p.locator('nav.tabs .add').click(); await tap(p, 'Foto-KI');
+  await noOverflow(p, 'Claude'); await shot(p, 'claude');
+  assert.equal(await top(p).getByRole('link', { name: 'Claude öffnen' }).getAttribute('href'), 'https://claude.ai/new');
+  await tap(p, 'Auftrag kopieren'); assert.match(await p.evaluate(() => navigator.clipboard.readText()), /JSON-Codeblock/);
+  await tap(p, 'Antwort einfügen'); await top(p).getByText('noch der Auftrag', { exact: false }).waitFor();
+  await clip('Sieht gut aus!'); await tap(p, 'Antwort einfügen'); await top(p).getByText('keine vollständige Antwort', { exact: false }).waitFor();
+  await clip('```json\n' + JSON.stringify(meal) + '\n```'); await tap(p, 'Antwort einfügen');
+  await top(p).getByRole('heading', { name: 'Prüfen und korrigieren' }).waitFor(); assert.equal(await top(p).locator('img').count(), 0);
+  await top(p).locator('fieldset').last().getByText('Mittag', { exact: true }).click(); await tap(p, 'Eintragen');
+  await mealBox(p, 'Mittagessen').getByText('Schnitzel mit Reis').waitFor(); assert.equal(await mealBox(p, 'Mittagessen').locator('.val').last().textContent(), '640');
+  await nav(p, 'Vorrat'); await p.getByText('Eigene', { exact: true }).click(); await p.getByRole('button', { name: 'Neues Lebensmittel' }).click();
+  await tap(p, 'Nährwerttabelle fotografieren');
+  await top(p).getByLabel('Antwort von Claude').fill(JSON.stringify({ erkannt: true, name: 'Topfen', marke: '', einheit: 'g', kcal: 67, protein: 12, fett: 0.2, kohlenhydrate: 4, portion: 0, hinweis: '' })); await tap(p, 'Antwort einfügen');
+  assert.equal(await top(p).getByLabel('Kalorien').inputValue(), '67'); await tap(p, 'Speichern'); await p.getByText('Topfen').waitFor();
+  await c.ctx.close();
+  // Zwischenablage gesperrt
+  const d = await open(); await setup(d.page);
+  await d.page.evaluate(() => { const no = () => Promise.reject(new Error('gesperrt')); Object.defineProperty(navigator, 'clipboard', { value: { readText: no, writeText: no } }); });
+  await d.page.locator('nav.tabs .add').click(); await tap(d.page, 'Foto-KI');
+  await tap(d.page, 'Auftrag kopieren'); assert.match(await top(d.page).getByLabel('Auftrag zum Kopieren').inputValue(), /JSON-Codeblock/);
+  await tap(d.page, 'Antwort einfügen'); await top(d.page).getByText('darf die Zwischenablage nicht lesen', { exact: false }).waitFor();
+  await noOverflow(d.page, 'Claude gesperrt'); await d.ctx.close();
+});
+await test('Gemini einrichten; falscher Schlüssel', async () => {
   await page.locator('nav.tabs .add').click(); await tap(page, 'Foto-KI');
-  await tap(page, 'Zu den Einstellungen');
+  await tap(page, 'Lieber automatisch mit Google Gemini');
   net.gem = json(400, { error: { code: 400, status: 'INVALID_ARGUMENT', details: [{ reason: 'API_KEY_INVALID' }] } });
   await top(page).getByLabel('Gemini-API-Schlüssel').fill('falsch'); await tap(page, 'Speichern und prüfen');
   await top(page).getByText('funktioniert nicht', { exact: false }).waitFor();
@@ -261,9 +290,6 @@ await test('Foto-KI ohne Schlüssel führt zu den Einstellungen; falscher Schlü
   await tap(page, 'Schließen');
 });
 const answer = (o, finishReason = 'STOP') => json(200, { candidates: [{ finishReason, content: { parts: [{ text: JSON.stringify(o) }] } }] });
-const meal = { erkannt: true, gericht: 'Schnitzel mit Reis', hinweis: 'Fettgehalt der Panier ist unsicher.', zutaten: [
-  { name: 'Schnitzel', gramm: 180, gramm_min: 150, gramm_max: 220, kcal: 400, protein: 40, fett: 19, kohlenhydrate: 14, sicherheit: 'mittel' },
-  { name: 'Reis', gramm: 200, gramm_min: 160, gramm_max: 240, kcal: 240, protein: 6, fett: 1, kohlenhydrate: 50, sicherheit: 'hoch' }] };
 const photo = async (p) => { const [fc] = await Promise.all([p.waitForEvent('filechooser'), tap(p, 'Mediathek')]); await fc.setFiles(`${root}icons/icon-512.png`); await top(p).locator('img').waitFor(); };
 await test('Foto-KI: Fehlerfälle', async () => {
   await tap(page, 'Foto-KI'); await photo(page);

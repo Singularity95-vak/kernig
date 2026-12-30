@@ -68,7 +68,7 @@ export function readAnswer(body) {
 }
 
 async function ask({ key, model }, prompt, schema, jpeg) {
-  if (!key) throw new AppError('nokey', 'Für die Foto-KI brauchst du einen kostenlosen Gemini-Schlüssel. Du trägst ihn einmal in den Einstellungen ein.');
+  if (!key) throw new AppError('nokey', 'Es ist kein Gemini-Schlüssel gespeichert. Trage ihn in den Einstellungen ein.');
   const { status, ok, body } = await request(`${BASE}models/${model || DEFAULT_MODEL}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
@@ -79,6 +79,35 @@ async function ask({ key, model }, prompt, schema, jpeg) {
   }, 60000, 'Gemini');
   if (!ok) throw explain(status, body);
   return readAnswer(body);
+}
+
+// Weg über die Claude-App: Auftrag zum Kopieren und Prüfung der eingefügten Antwort.
+const TASKS = {
+  meal: { prompt: MEAL_PROMPT, schema: MEAL, clean: (a) => cleanMeal(a) },
+  label: { prompt: LABEL_PROMPT, schema: LABEL, clean: (a) => cleanLabel(a) },
+};
+const shape = (s) => (s.type === 'object' ? `{${Object.entries(s.properties).map(([k, v]) => `"${k}": ${shape(v)}`).join(', ')}}`
+  : s.type === 'array' ? `[${shape(s.items)}, …]` : s.enum ? s.enum.map((e) => `"${e}"`).join(' | ') : { number: 'Zahl', string: 'Text', boolean: 'true | false' }[s.type]);
+const fits = (s, v) => (s.type === 'object' ? v !== null && typeof v === 'object' && s.required.every((k) => fits(s.properties[k], v[k]))
+  : s.type === 'array' ? Array.isArray(v) && v.every((x) => fits(s.items, x))
+    : s.enum ? s.enum.includes(v) : s.type === 'number' ? Number.isFinite(v) : typeof v === s.type);
+const MARK = 'Auftrag aus Kernig';
+
+export const claudeTask = (kind) => `${MARK}: Ich schicke dir Fotos. Bearbeite jedes Foto in diesem Chat so:
+${TASKS[kind].prompt}
+Ist noch kein Foto dabei, bitte nur kurz darum. Sonst antworte nur mit einem JSON-Codeblock, Zahlen ohne Einheit und mit Punkt, genau in dieser Form:
+${shape(TASKS[kind].schema)}`;
+
+export function readPasted(kind, text) {
+  if (!text.trim()) throw new AppError('empty', 'Es ist noch nichts kopiert. Kopiere zuerst die Antwort von Claude.');
+  if (text.includes(MARK)) throw new AppError('task', 'Das ist noch der Auftrag, nicht die Antwort. Kopiere in Claude die Antwort und füge sie dann ein.');
+  let a;
+  try { a = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); } catch { /* unten gemeldet */ }
+  const { schema, clean } = TASKS[kind];
+  if (!a || (a.erkannt !== false && !fits(schema, a))) {
+    throw new AppError('answer', 'Das ist keine vollständige Antwort zu diesem Auftrag. Kopiere in Claude den ganzen Codeblock, oder starte dort einen neuen Chat mit dem Auftrag.');
+  }
+  return clean(a);
 }
 
 const pos = (x) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Number(x) : 0);
