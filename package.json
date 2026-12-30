@@ -1,0 +1,1 @@
+{ "name": "kernig", "private": true, "type": "module", "scripts": { "test": "node --test tests/unit.test.js", "e2e": "node tests/e2e.mjs", "stamp": "node tools/stamp.mjs" } }

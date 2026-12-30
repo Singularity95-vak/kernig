@@ -1,0 +1,296 @@
+# BLS-Code | Name (österreichisch) | Kategorie | Portionen (Name:Gramm) | Suchwörter
+# Brot & Gebäck
+B511000|Semmel (Kaisersemmel)|Brot|1 Semmel:55;½ Semmel:28|brötchen weizen weckerl gebäck
+B401000|Vollkornweckerl|Brot|1 Weckerl:65|brötchen vollkornbrötchen
+B521000|Roggenweckerl|Brot|1 Weckerl:60|brötchen roggenbrötchen
+B591000|Mehrkornweckerl (Kornspitz-Art)|Brot|1 Stück:65|kornspitz brötchen körndl
+B271000|Roggenmischbrot (Hausbrot)|Brot|1 Scheibe:45;1 dünne Scheibe:30|bauernbrot schwarzbrot
+B251000|Weizenmischbrot|Brot|1 Scheibe:45|weißbrot
+B221000|Roggenbrot|Brot|1 Scheibe:45|schwarzbrot
+B101000|Vollkornbrot|Brot|1 Scheibe:50|
+B881100|Eiweißbrot|Brot|1 Scheibe:45|proteinbrot
+B314000|Toastbrot|Brot|1 Scheibe:25;2 Scheiben:50|buttertoast
+B111200|Vollkorntoast|Brot|1 Scheibe:25;2 Scheiben:50|toastbrot
+B781200|Baguette|Brot|1 Stück:60;½ Baguette:125|weißbrot
+B723000|Laugengebäck (Brezel, Stangerl)|Brot|1 Brezel:85;1 Stangerl:70|breze laugenbrezel
+B6A2100|Knäckebrot, Roggenvollkorn|Brot|1 Scheibe:10|
+C532700|Reiswaffeln|Brot|1 Waffel:8|reiscracker
+D771600|Croissant|Brot|1 Stück:60|plunder
+D780300|Nuss-Plunder|Brot|1 Stück:90|nussschnecke
+D7A7500|Topfengolatsche (Quark-Plunder)|Brot|1 Stück:100|topfentascherl
+# Getreide & Beilagen
+C133000|Haferflocken|Getreide|1 Portion:50;1 EL:10|porridge müsli
+C512300|Müsli mit Trockenfrüchten, ungesüßt|Getreide|1 Portion:60|früchtemüsli
+C514200|Knuspermüsli|Getreide|1 Portion:50|granola crunchy
+C515400|Cornflakes, ungesüßt|Getreide|1 Portion:30|frühstücksflocken
+X9A2100|Porridge mit Milch 3,5 %|Getreide|1 Schüssel:250|haferbrei
+C352032|Reis, gekocht|Getreide|1 Portion:180;1 Tasse:150|weißer reis beilage
+C351032|Naturreis, gekocht|Getreide|1 Portion:180|vollkornreis brauner
+C352000|Reis, roh|Getreide|1 Portion:70|weißer reis trocken
+E401032|Nudeln, gekocht|Getreide|1 Portion:220;1 Beilage:150|spaghetti pasta teigwaren penne
+E401000|Nudeln, roh|Getreide|1 Portion:100|spaghetti pasta teigwaren trocken penne
+E500032|Vollkornnudeln, gekocht|Getreide|1 Portion:220|pasta teigwaren spaghetti
+E432032|Eiernudeln, gekocht|Getreide|1 Portion:220|teigwaren
+C119232|Couscous, gekocht|Getreide|1 Portion:180|
+C119132|Bulgur, gekocht|Getreide|1 Portion:180|
+C118032|Quinoa, gekocht|Getreide|1 Portion:180|
+C526000|Polenta, gekocht|Getreide|1 Portion:200|maisgrieß
+C214100|Weizenmehl, glatt (Type 405)|Getreide|1 EL:10;1 Tasse:120|mehl
+C218000|Weizengrieß|Getreide|1 EL:12;1 Portion:40|
+K110132|Erdäpfel, gekocht|Getreide|1 mittlerer:90;1 Portion:200|kartoffel salzkartoffeln petersilerdäpfel
+X634012|Erdäpfelpüree|Getreide|1 Portion:200|kartoffelpüree kartoffelbrei
+X654042|Pommes frites|Getreide|1 Portion:150;1 kleine:100|fritten
+X651063|Bratkartoffeln (Bratkartofferl)|Getreide|1 Portion:200|erdäpfel röster braterdäpfel
+X652912|Kroketten|Getreide|1 Portion:150;1 Stück:25|kartoffelkroketten
+X1A2010|Erdäpfelsalat, klassisch|Getreide|1 Portion:200|kartoffelsalat
+X1A2020|Mayonnaise-Erdäpfelsalat|Getreide|1 Portion:200|kartoffelsalat mayo
+K420132|Süßkartoffel, gekocht|Getreide|1 Portion:200|batate
+X980112|Semmelknödel|Getreide|1 Knödel:100|
+X981252|Tiroler Speckknödel|Getreide|1 Knödel:110|
+X711512|Spätzle, roh (Nockerlteig)|Getreide|1 Portion:150|nockerl
+K270032|Gnocchi, gekocht|Getreide|1 Portion:220|
+E605032|Schupfnudeln, gekocht|Getreide|1 Portion:200|
+# Fleisch & Wurst
+V416100|Hühnerbrust, roh|Fleisch|1 Filet:150|hähnchen huhn hendl hühnerfilet chicken
+Y562032|Hühnerbrust, gebraten|Fleisch|1 Filet:130|hähnchen huhn hendl hühnerfilet chicken
+Y560312|Grillhendl|Fleisch|¼ Hendl:200;½ Hendl:400|grillhähnchen brathuhn
+V486100|Putenbrust, roh|Fleisch|1 Schnitzel:150|truthahn pute
+Y583212|Putenschnitzel natur, gebraten|Fleisch|1 Schnitzel:140|truthahn pute
+W561000|Putenbrust, geräuchert (Aufschnitt)|Fleisch|1 Blatt:15;3 Blatt:45|putenschinken truthahnschinken wurst
+U010100|Faschiertes vom Rind, roh|Fleisch|1 Portion:150|hackfleisch rinderhack
+U040100|Faschiertes gemischt, roh|Fleisch|1 Portion:150|hackfleisch
+Y036122|Faschierte Laibchen, gebraten|Fleisch|1 Laibchen:100|frikadelle fleischlaberl hackfleisch
+U211100|Rindsfilet, roh|Fleisch|1 Steak:200|rind lungenbraten
+Y184512|Rindersteak, gebraten|Fleisch|1 Steak:180|rind beef
+Y180512|Rindfleisch, gekocht (Tafelspitz-Art)|Fleisch|1 Portion:150|siedefleisch
+U611100|Schweinsfilet, roh|Fleisch|1 Portion:150|lungenbraten schwein
+Y352112|Schweinsbraten mit Saft|Fleisch|1 Portion:200|schweinebraten
+Y321222|Schweinskotelett, gebraten|Fleisch|1 Kotelett:150|schwein
+W424000|Kochschinken (Beinschinken-Art)|Fleisch|1 Blatt:20;3 Blatt:60|toastschinken pressschinken
+W441000|Rohschinken (Parmaschinken)|Fleisch|1 Blatt:10;5 Blatt:50|prosciutto speck
+W231100|Extrawurst (Lyoner-Art)|Fleisch|1 Blatt:12;5 Blatt:60|lyoner aufschnitt pikantwurst
+W140000|Salami|Fleisch|1 Blatt:6;5 Blatt:30|
+W252100|Krakauer|Fleisch|1 Blatt:12;1 Stück:100|aufschnitt
+W256100|Leberkäse|Fleisch|1 Scheibe:100;1 Portion:150|leberkas fleischkäse
+W213000|Frankfurter Würstel|Fleisch|1 Paar:100;1 Stück:50|wiener würstchen
+W255300|Käsekrainer|Fleisch|1 Stück:150|eitrige wurst
+Y021312|Bratwurst, gebraten|Fleisch|1 Stück:120|grillwurst
+W193000|Kabanossi|Fleisch|1 Stück:50|landjäger wurzen jausenwurst
+W314000|Kalbsleberwurst|Fleisch|1 Portion:30|leberstreichwurst aufstrich
+# Fisch
+T410100|Lachs, roh|Fisch|1 Filet:150|
+T410072|Lachs, gegrillt|Fisch|1 Filet:130|
+T121902|Thunfisch im eigenen Saft, abgetropft|Fisch|1 Dose:110|dose
+T121702|Thunfisch in Öl, abgetropft|Fisch|1 Dose:110|dose
+T420172|Forelle, gegrillt|Fisch|1 Forelle:200|
+T204100|Kabeljau, roh|Fisch|1 Filet:150|dorsch
+T753132|Garnelen, gekocht|Fisch|1 Portion:100|shrimps
+Y695112|Fischstäbchen, gebraten|Fisch|1 Stück:30;5 Stück:150|
+T105100|Sardinen, roh|Fisch|1 Portion:100|
+# Eier & Milch
+E111132|Ei, gekocht|Milch|1 Ei (M):52;2 Eier:104|hühnerei frühstücksei
+E111100|Ei, roh|Milch|1 Ei (M):52;1 Ei (L):60|hühnerei
+E113100|Eiklar, roh|Milch|1 Eiklar:33|eiweiß
+Y720163|Eierspeis (Rührei in Butter)|Milch|1 Portion:120;aus 2 Eiern:120|rührei
+Y710162|Spiegelei in Butter|Milch|1 Ei:50|
+M111300|Vollmilch 3,5 %|Milch|1 Glas:250;1 Schuss:30|milch @ml
+M111200|Fettarme Milch 1,5 %|Milch|1 Glas:250;1 Schuss:30|halbfettmilch leichtmilch @ml
+M150000|Buttermilch|Milch|1 Glas:250|@ml
+M130300|Kefir|Milch|1 Glas:250|@ml
+C660000|Haferdrink, ungesüßt|Milch|1 Glas:250|hafermilch @ml
+H841100|Sojadrink, ungesüßt|Milch|1 Glas:250|sojamilch @ml
+M141300|Naturjoghurt 3,5 %|Milch|1 Becher:180;1 EL:20|jogurt
+M141200|Naturjoghurt fettarm|Milch|1 Becher:180;1 EL:20|jogurt leicht
+M141500|Joghurt 10 % (griechische Art)|Milch|1 Portion:150|jogurt griechisches
+M710100|Skyr|Milch|1 Portion:200;1 Becher:450|
+M713100|Magertopfen|Milch|½ Packung:125;1 Packung:250;1 EL:30|quark magerquark
+M713300|Topfen 20 %|Milch|½ Packung:125;1 Packung:250;1 EL:30|quark speisequark
+M713500|Topfen 40 %|Milch|½ Packung:125;1 Packung:250|quark speisequark
+M173800|Schlagobers|Milch|1 EL:15;½ Becher:125|sahne schlagsahne rahm
+M172500|Sauerrahm 10–15 %|Milch|1 EL:20;1 Becher:250|saure sahne
+M172900|Crème fraîche|Milch|1 EL:20;1 Becher:125|creme fraiche
+M711100|Hüttenkäse (Cottage Cheese)|Milch|1 Becher:200;1 EL:25|körniger frischkäse
+M710700|Frischkäse natur|Milch|1 EL:25;1 Portion:30|gervais aufstrich
+M402600|Gouda|Milch|1 Scheibe:25|käse
+M304600|Emmentaler|Milch|1 Scheibe:25|käse
+M302700|Bergkäse|Milch|1 Scheibe:30|käse tiroler
+M401600|Edamer|Milch|1 Scheibe:25|käse
+M403600|Tilsiter|Milch|1 Scheibe:25|käse
+M032100|Mozzarella|Milch|1 Kugel:125;½ Kugel:63|käse
+M012200|Feta|Milch|½ Packung:100;1 Portion:50|schafkäse schafskäse
+M602700|Camembert|Milch|1 Portion:30|käse
+M306400|Parmesan|Milch|1 EL:8;1 Portion:20|käse
+# Fette, Nüsse
+Q630000|Butter|Fette|1 TL:5;1 EL:12;1 Portion:10|
+Q400000|Margarine|Fette|1 TL:5;1 EL:12|
+Q120000|Olivenöl|Fette|1 TL:4;1 EL:10|
+Q180000|Rapsöl|Fette|1 TL:4;1 EL:10|
+Q320000|Sonnenblumenöl|Fette|1 TL:4;1 EL:10|
+Q250000|Kürbiskernöl|Fette|1 TL:4;1 EL:10|kernöl steirisches
+Q550000|Kokosöl|Fette|1 TL:4;1 EL:10|kokosfett
+Q683000|Butterschmalz|Fette|1 TL:5;1 EL:12|
+H210100|Mandeln|Fette|1 Handvoll:25|nüsse
+H120100|Walnüsse|Fette|1 Handvoll:25|nüsse
+H130100|Haselnüsse|Fette|1 Handvoll:25|nüsse
+H170100|Cashewkerne|Fette|1 Handvoll:25|nüsse
+H110700|Erdnüsse, geröstet und gesalzen|Fette|1 Handvoll:25|nüsse
+H250100|Pistazien|Fette|1 Handvoll:25|nüsse
+H810000|Studentenfutter|Fette|1 Handvoll:25|nüsse rosinen
+H110800|Erdnussmus|Fette|1 TL:10;1 EL:20|erdnussbutter
+H430100|Sonnenblumenkerne|Fette|1 EL:10|
+H310100|Kürbiskerne|Fette|1 EL:10|
+H410100|Leinsamen|Fette|1 EL:10|
+H480100|Chiasamen|Fette|1 EL:12|
+# Obst
+F110100|Apfel|Obst|1 mittlerer:150;1 großer:200|
+F503100|Banane|Obst|1 mittlere:115;1 große:140|
+F130100|Birne|Obst|1 Stück:160|
+F603100|Orange|Obst|1 Stück:160|
+F606100|Mandarine|Obst|1 Stück:60|
+F514100|Kiwi|Obst|1 Stück:70|
+F301100|Erdbeeren|Obst|1 Schale:250;1 Handvoll:100|
+F304100|Heidelbeeren|Obst|1 Handvoll:75;1 Schale:125|blaubeeren
+F302100|Himbeeren|Obst|1 Handvoll:75;1 Schale:125|
+F321100|Ribiseln, rot|Obst|1 Handvoll:75|johannisbeere
+F310100|Weintrauben|Obst|1 Portion:150|
+F201100|Marille|Obst|1 Stück:45|aprikose
+F223100|Zwetschke|Obst|1 Stück:30|pflaume zwetschge
+F203100|Pfirsich|Obst|1 Stück:125|
+F211100|Kirschen|Obst|1 Portion:125|süßkirsche
+F535100|Wassermelone|Obst|1 Spalte:250|
+F533100|Honigmelone|Obst|1 Spalte:150|zuckermelone
+F501100|Ananas|Obst|1 Scheibe:80;1 Portion:150|
+F516100|Mango|Obst|½ Mango:150|
+F604100|Grapefruit|Obst|½ Stück:130|
+F601100|Zitrone|Obst|1 Stück:80|
+F502100|Avocado|Obst|½ Avocado:75;1 Avocado:150|
+F504400|Datteln, getrocknet|Obst|1 Stück:8|
+Y843143|Apfelmus|Obst|1 Portion:150|
+# Gemüse & Hülsenfrüchte
+G561100|Paradeiser|Gemüse|1 mittlerer:90;1 Portion:150|tomate cocktailtomaten
+G520100|Gurke|Gemüse|½ Gurke:200;1 Portion:100|salatgurke
+G543100|Paprika, rot|Gemüse|1 Stück:160|
+G541100|Paprika, grün|Gemüse|1 Stück:160|
+G620100|Karotte|Gemüse|1 Stück:80|möhre
+G480100|Zwiebel|Gemüse|1 Stück:80|
+G490100|Knoblauch|Gemüse|1 Zehe:4|
+G312132|Brokkoli, gekocht|Gemüse|1 Portion:150|broccoli
+G311132|Karfiol, gekocht|Gemüse|1 Portion:150|blumenkohl
+G710132|Fisolen, gekocht|Gemüse|1 Portion:150|grüne bohnen
+G210132|Spinat, gekocht|Gemüse|1 Portion:150|
+G582100|Zucchini|Gemüse|1 Stück:200|
+G510100|Melanzani|Gemüse|1 Stück:300|aubergine
+G105100|Häuptelsalat|Gemüse|1 Portion:60|kopfsalat grüner salat
+G103100|Eisbergsalat|Gemüse|1 Portion:60|
+G104100|Vogerlsalat|Gemüse|1 Portion:50|feldsalat rapunzel
+G130100|Rucola|Gemüse|1 Handvoll:25|
+K701100|Champignons|Gemüse|1 Portion:100|pilze schwammerl
+K713100|Eierschwammerl|Gemüse|1 Portion:100|pfifferlinge pilze
+G331100|Kohlrabi|Gemüse|1 Stück:200|
+G342100|Weißkraut|Gemüse|1 Portion:150|weißkohl
+G341132|Rotkraut, gekocht|Gemüse|1 Portion:150|blaukraut rotkohl
+G345100|Sauerkraut|Gemüse|1 Portion:150|
+G450132|Spargel, gekocht|Gemüse|1 Portion:250|
+G470100|Lauch|Gemüse|1 Stange:150|porree
+G660100|Sellerie (Knolle)|Gemüse|1 Portion:100|zeller
+G691100|Radieschen|Gemüse|1 Stück:12;1 Bund:150|
+G613100|Rote Rübe|Gemüse|1 Stück:120|rote bete rohne
+G321100|Chinakohl|Gemüse|1 Portion:100|
+G570902|Mais (Dose), abgetropft|Gemüse|1 kleine Dose:140;1 EL:20|kukuruz zuckermais
+G760232|Erbsen, gekocht|Gemüse|1 Portion:120|
+H742902|Kidneybohnen (Dose), abgetropft|Gemüse|½ Dose:125|bohnen
+G770432|Kichererbsen, gekocht|Gemüse|½ Dose:130|
+H730132|Linsen, gekocht|Gemüse|1 Portion:180|
+G520802|Essiggurkerl|Gemüse|1 Stück:20|gewürzgurke
+H510802|Oliven, grün|Gemüse|1 Stück:4;10 Stück:40|
+H861000|Tofu|Gemüse|½ Packung:100|
+H960000|Hummus|Gemüse|1 EL:25;1 Portion:50|kichererbsenmus aufstrich
+# Süßes & Aufstriche
+S111000|Zucker|Süßes|1 TL:4;1 Würfel:3|
+S120000|Honig|Süßes|1 TL:8;1 EL:20|
+S132000|Marmelade|Süßes|1 TL:10;1 EL:20|konfitüre
+S145000|Nuss-Nougat-Creme|Süßes|1 TL:10;1 EL:20|nutella haselnusscreme
+S530000|Milchschokolade|Süßes|1 Rippe:20;1 Tafel:100|schoko
+S570000|Bitterschokolade|Süßes|1 Rippe:20;1 Tafel:100|dunkle schoko zartbitter
+S361000|Fruchtgummi|Süßes|1 Handvoll:30|gummibärchen gummibärli
+S830000|Müsliriegel|Süßes|1 Riegel:25|
+D630400|Butterkekse|Süßes|1 Keks:5;5 Kekse:25|
+S582100|Waffelschnitten|Süßes|5 Schnitten:38|manner neapolitaner kekse
+K280100|Kartoffelchips|Süßes|1 Handvoll:25;½ Packung:88|
+D064000|Soletti (Salzstangen)|Süßes|1 Handvoll:20|salzstangerl brezeln
+C518000|Popcorn, gesalzen|Süßes|1 Portion:50|
+S241000|Vanilleeis|Süßes|1 Kugel:50|speiseeis
+S242000|Schokoladeneis|Süßes|1 Kugel:50|speiseeis
+S220000|Fruchteis|Süßes|1 Kugel:50|speiseeis
+D300200|Sachertorte|Süßes|1 Stück:110|
+D300500|Linzer Torte|Süßes|1 Stück:100|
+D540100|Apfelstrudel|Süßes|1 Stück:180|
+D540400|Topfenstrudel|Süßes|1 Stück:180|quarkstrudel
+D431100|Marmorkuchen (Gugelhupf)|Süßes|1 Stück:70|marmorgugelhupf
+D7A6200|Faschingskrapfen|Süßes|1 Krapfen:70|berliner marmelade
+D400400|Schoko-Muffin|Süßes|1 Muffin:80|
+D741600|Donut|Süßes|1 Donut:60|
+# Gerichte
+Y231322|Wiener Schnitzel|Gerichte|1 Schnitzel:180|kalb paniert
+Y332132|Schweinsschnitzel, paniert|Gerichte|1 Schnitzel:180|wiener art schnitzel schwein
+Y583312|Putenschnitzel, paniert|Gerichte|1 Schnitzel:170|wiener art
+Y332832|Cordon bleu vom Schwein|Gerichte|1 Stück:220|
+Y1A1000|Rindsgulasch|Gerichte|1 Portion:300|saftgulasch
+X614213|Erdäpfelgulasch|Gerichte|1 Portion:350|kartoffelgulasch
+X711412|Kasnocken (Käsespätzle)|Gerichte|1 Portion:300|kässpätzle kasspatzln
+X554333|Gefüllte Paprika mit Paradeissauce|Gerichte|1 Portion:350|
+X890733|Reisfleisch|Gerichte|1 Portion:350|
+X740433|Spaghetti Bolognese|Gerichte|1 Portion:350|nudeln pasta fleischsauce
+X740733|Spaghetti Carbonara|Gerichte|1 Portion:350|nudeln pasta
+X730033|Lasagne|Gerichte|1 Portion:350|
+X912033|Pizza Margherita|Gerichte|1 Pizza:350;1 Stück:120|
+X914133|Pizza Salami|Gerichte|1 Pizza:380;1 Stück:125|
+X912412|Pizza Schinken|Gerichte|1 Pizza:380;1 Stück:125|prosciutto
+Y921062|Döner Kebab|Gerichte|1 Döner:350|kebap dürüm
+Y921162|Hühner-Döner Kebab|Gerichte|1 Döner:350|kebap dürüm chicken
+Y911060|Hamburger|Gerichte|1 Stück:110|burger
+Y911160|Cheeseburger|Gerichte|1 Stück:120|burger
+Y9A1000|Chickenburger|Gerichte|1 Stück:180|burger
+Y599112|Wrap mit Huhn und Salat|Gerichte|1 Wrap:220|
+Y9A1050|Falafel|Gerichte|1 Stück:20;5 Stück:100|
+X469753|Chili con Carne|Gerichte|1 Portion:350|
+X850133|Risotto mit Parmesan|Gerichte|1 Portion:300|
+X518543|Ratatouille (Letscho-Art)|Gerichte|1 Portion:250|gemüse
+Y627112|Sushi mit Lachs|Gerichte|1 Stück:30;8 Stück:240|maki nigiri
+X203850|Griechischer Salat|Gerichte|1 Portion:300|
+Y890342|Kaiserschmarren|Gerichte|1 Portion:300|kaiserschmarrn
+X985162|Germknödel|Gerichte|1 Knödel:180|
+X6A5020|Zwetschkenknödel|Gerichte|1 Knödel:100|
+X810033|Milchreis|Gerichte|1 Portion:250|
+X422163|Frittatensuppe|Gerichte|1 Teller:300|flädlesuppe rindsuppe
+X427363|Leberknödelsuppe|Gerichte|1 Teller:350|rindsuppe
+X416713|Gemüsesuppe|Gerichte|1 Teller:300|
+X444343|Paradeissuppe|Gerichte|1 Teller:300|tomatensuppe
+X445863|Kürbiscremesuppe|Gerichte|1 Teller:300|
+X456143|Gulaschsuppe|Gerichte|1 Teller:300|
+# Saucen
+R141100|Ketchup|Saucen|1 EL:20|tomatenketchup
+Q991000|Mayonnaise|Saucen|1 EL:20;1 TL:10|mayo
+R132000|Senf|Saucen|1 TL:10|
+R143000|Sojasauce|Saucen|1 EL:15|
+X372012|Pesto verde|Saucen|1 EL:20|basilikum
+X321263|Paradeissauce|Saucen|1 Portion:150|tomatensauce
+Y038213|Bolognesesauce|Saucen|1 Portion:200|fleischsauce
+# Getränke
+N410100|Kaffee, schwarz|Getränke|1 Tasse:150;1 Häferl:250|espresso @ml
+N414000|Cappuccino|Getränke|1 Tasse:180|melange kaffee @ml
+N418000|Latte macchiato|Getränke|1 Glas:300|kaffee @ml
+N630000|Schwarztee, ungesüßt|Getränke|1 Häferl:250|@ml
+F603600|Orangensaft|Getränke|1 Glas:200|@ml
+F110600|Apfelsaft|Getränke|1 Glas:200|@ml
+N256000|Apfelsaft, gespritzt|Getränke|1 Glas:300;½ Liter:500|apfelschorle @ml
+N330000|Cola|Getränke|1 Glas:300;1 Dose:330;½ Liter:500|@ml
+N310300|Orangenlimonade|Getränke|1 Glas:300;½ Liter:500|fanta @ml
+N310400|Zitronenlimonade|Getränke|1 Glas:300;½ Liter:500|sprite kracherl @ml
+N019000|Eistee|Getränke|1 Glas:300;½ Liter:500|@ml
+P161000|Bier (Lager/Märzen-Art)|Getränke|1 Seidl:300;1 Krügerl:500|helles @ml
+P192000|Radler|Getränke|1 Seidl:300;1 Krügerl:500|@ml
+P150000|Weizenbier|Getränke|½ Liter:500|weißbier @ml
+P2A3000|Rotwein, trocken|Getränke|1 Achterl:125|@ml
+P210000|Weißwein, trocken|Getränke|1 Achterl:125|@ml
+P2A6000|Sekt, trocken|Getränke|1 Glas:100|prosecco @ml
